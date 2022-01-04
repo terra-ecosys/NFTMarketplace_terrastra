@@ -1,7 +1,5 @@
+import { Asset } from '../../../modules/asset/types'
+
 export type Props = {
-  left: React.ReactElement
-  right: React.ReactElement
-  className?: string
-  leftClassName?: string
-  rightClassName?: string
+  asset: Asset
 }
