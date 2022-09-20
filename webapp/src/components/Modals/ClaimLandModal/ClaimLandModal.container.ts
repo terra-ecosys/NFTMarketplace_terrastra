@@ -4,7 +4,7 @@ import { RootState } from '../../../modules/reducer'
 import { claimLandRequest } from '../../../modules/rental/actions'
 import {
   isClaimingLand,
-  isSigningTransaction,
+  isSubmittingTransaction,
   getError
 } from '../../../modules/rental/selectors'
 import {
@@ -16,8 +16,8 @@ import ClaimLandModal from './ClaimLandModal'
 
 const mapState = (state: RootState): MapStateProps => {
   return {
-    isClaimingLand: isClaimingLand(state),
-    isSigningTransaction: isSigningTransaction(state),
+    isTransactionBeingConfirmed: isClaimingLand(state),
+    isSubmittingTransaction: isSubmittingTransaction(state),
     error: getError(state)
   }
 }
@@ -27,7 +27,7 @@ const mapDispatch = (
   ownProps: OwnProps
 ): MapDispatchProps => {
   return {
-    onClaimLand: () =>
+    onSubmitTransaction: () =>
       dispatch(
         claimLandRequest(ownProps.metadata.nft, ownProps.metadata.rental)
       )

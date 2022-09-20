@@ -9,15 +9,15 @@ export type Metadata = {
 
 export type Props = Omit<ModalProps, 'metadata'> & {
   metadata: Metadata
-  onClaimLand: () => void
-  isClaimingLand: boolean
-  isSigningTransaction: boolean
+  isTransactionBeingConfirmed: boolean
+  isSubmittingTransaction: boolean
   error: string | null
+  onSubmitTransaction: () => void
 }
 
 export type OwnProps = Pick<Props, 'metadata'>
 export type MapStateProps = Pick<
   Props,
-  'isClaimingLand' | 'isSigningTransaction' | 'error'
+  'isTransactionBeingConfirmed' | 'isSubmittingTransaction' | 'error'
 >
-export type MapDispatchProps = Pick<Props, 'onClaimLand'>
+export type MapDispatchProps = Pick<Props, 'onSubmitTransaction'>
