@@ -1,9 +1,9 @@
 export type Props = {
   isLoadingFeatureFlags: boolean
-  isHandsCategoryFTUEnabled: boolean
+  isEmotesV2FTUEnabled: boolean
 }
 
 export type MapStateProps = Pick<
   Props,
-  'isHandsCategoryFTUEnabled' | 'isLoadingFeatureFlags'
+  'isEmotesV2FTUEnabled' | 'isLoadingFeatureFlags'
 >
