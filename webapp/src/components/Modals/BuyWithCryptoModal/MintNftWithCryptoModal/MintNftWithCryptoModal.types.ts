@@ -9,13 +9,15 @@ import {
 } from '../../../../modules/item/actions'
 
 export type Props = WithAuthorizedActionProps & ModalProps &  {
+  isBuyingItemNatively: boolean
+  isBuyingItemCrossChain: boolean
   getContract: (query: Partial<Contract>) => ReturnType<typeof getContract>
   onBuyItem: typeof buyItemRequest
   onBuyItemCrossChain: (route: Route) => unknown
   onBuyWithCard: typeof buyItemWithCardRequest
 }
 
-export type MapStateProps = Pick<Props, 'getContract'>
+export type MapStateProps = Pick<Props, 'getContract' | 'isBuyingItemNatively' | 'isBuyingItemCrossChain'>
 export type MapDispatchProps = Pick<
   Props,
   'onBuyItem' | 'onBuyItemCrossChain' | 'onBuyWithCard'
