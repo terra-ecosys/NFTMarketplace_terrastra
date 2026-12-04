@@ -1,0 +1,493 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ tokens */
+:root {
+  /* Terrastra: deep space black, electric blue and brushed silver, taken from the logo */
+  --bg: #04060b;
+  --bg-2: #070b14;
+  --card: #0a101c;
+  --card-2: #111a2b;
+  --line: rgba(130, 165, 255, 0.09);
+  --line-2: rgba(130, 165, 255, 0.18);
+  --fg: #edf2ff;
+  --muted: #8a97b2;
+  --dim: #56627c;
+  --brand: #2f86ff;
+  --brand-2: #4fd1ff;
+  --brand-deep: #0b3dd6;
+  --brand-ink: #ffffff;
+  --sand: #c3d0ea; /* estate: brushed silver */
+  --violet: #8b7dff; /* games */
+  --mint: #34d39a;
+  --rose: #ff5d73;
+  --sheen-a: #f4f8ff;
+  --sheen-b: #8fc2ff;
+  --sheen-c: #2f86ff;
+  --shadow: 0 1px 0 rgba(160, 190, 255, 0.05) inset, 0 24px 60px -24px rgba(0, 0, 0, 0.8);
+  --spot-strength: 14%;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f3f6fb;
+  --bg-2: #e9eef7;
+  --card: #ffffff;
+  --card-2: #eef2f9;
+  --line: rgba(10, 30, 80, 0.09);
+  --line-2: rgba(10, 30, 80, 0.17);
+  --fg: #0a1226;
+  --muted: #56627a;
+  --dim: #8a94a8;
+  --brand: #1562f0;
+  --brand-2: #0aa5e0;
+  --brand-deep: #0a3bb8;
+  --brand-ink: #ffffff;
+  --sand: #5d6c8a;
+  --violet: #5b4ee8;
+  --mint: #0c9a68;
+  --rose: #dc3650;
+  --sheen-a: #0a1a40;
+  --sheen-b: #1d5fe0;
+  --sheen-c: #4fa8ff;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 18px 40px -22px rgba(15, 40, 100, 0.25);
+  --spot-strength: 10%;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-2: var(--brand-2);
+  --color-brand-deep: var(--brand-deep);
+  --color-sand: var(--sand);
+  --color-violet: var(--violet);
+  --color-mint: var(--mint);
+  --color-rose: var(--rose);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-script: var(--font-script-face), "Brush Script MT", cursive;
+}
+
+/* -------------------------------------------------------------------- base */
+html {
+  background: var(--bg);
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+/* ------------------------------------------------------------- primitives */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-4 h-10 text-sm font-medium transition-all duration-150 select-none whitespace-nowrap disabled:opacity-40 disabled:pointer-events-none active:scale-[0.98];
+}
+
+@layer components {
+  .btn-primary {
+    @apply btn text-brand-ink hover:brightness-110;
+    background: linear-gradient(135deg, var(--brand-deep), var(--brand) 55%, var(--brand-2));
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand-2) 35%, transparent) inset, 0 10px 30px -10px color-mix(in oklab, var(--brand) 85%, transparent);
+  }
+  .btn-ghost {
+    @apply btn border border-line-2 hover:bg-card-2 text-fg;
+  }
+  .btn-soft {
+    @apply btn bg-card-2 hover:bg-line-2 text-fg;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 h-8 text-[13px] font-medium border border-line text-muted hover:text-fg hover:border-line-2 transition-colors;
+  }
+  .chip[data-on="true"] {
+    @apply bg-fg text-bg border-fg;
+  }
+  .panel {
+    @apply rounded-2xl border border-line bg-card;
+  }
+  .input {
+    @apply h-10 w-full rounded-xl border border-line-2 bg-bg-2 px-3 text-sm outline-none placeholder:text-dim focus:border-brand transition-colors;
+  }
+  .label {
+    @apply text-[11px] uppercase tracking-[0.14em] text-dim font-medium;
+  }
+  .tab {
+    @apply relative h-11 px-1 text-sm font-medium text-muted hover:text-fg transition-colors;
+  }
+  .tab[data-on="true"] {
+    @apply text-fg;
+  }
+  .tab[data-on="true"]::after {
+    content: "";
+    @apply absolute left-0 right-0 -bottom-px h-0.5 bg-brand rounded-full;
+  }
+}
+
+/* -------------------------------------------------------------- effects */
+.grid-bg {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 30%, transparent 75%);
+}
+.glow-brand {
+  background: radial-gradient(600px 300px at 20% 0%, color-mix(in oklab, var(--brand) 22%, transparent), transparent 70%),
+    radial-gradient(500px 280px at 85% 10%, color-mix(in oklab, var(--brand-2) 14%, transparent), transparent 70%);
+}
+
+/* Hero headline: italic serif and script with a moving blue sheen */
+.sheen {
+  background: linear-gradient(105deg, var(--sheen-a) 0%, var(--sheen-a) 34%, var(--sheen-b) 44%, var(--sheen-c) 50%, var(--sheen-b) 56%, var(--sheen-a) 66%, var(--sheen-a) 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: sheen 7s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  filter: drop-shadow(0 0 22px color-mix(in oklab, var(--brand) 28%, transparent));
+}
+@keyframes sheen {
+  0% { background-position: 110% 0; }
+  60%, 100% { background-position: -10% 0; }
+}
+.font-serif-i { font-family: var(--font-serif); font-style: italic; font-weight: 400; }
+.font-script { font-family: var(--font-script); font-weight: 400; }
+
+/* Hero: hairline frame and beam */
+.fv-bg {
+  background:
+    radial-gradient(900px 520px at 78% 30%, color-mix(in oklab, var(--brand) 20%, transparent), transparent 65%),
+    radial-gradient(700px 420px at 8% 85%, color-mix(in oklab, var(--brand-deep) 22%, transparent), transparent 70%),
+    var(--bg);
+}
+.fv-lines {
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+}
+.beam {
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--brand-2) 70%, transparent), transparent);
+  height: 1px;
+}
+
+/* Staircase tiles: monochrome until hovered or focused, then full colour */
+.stair-tile {
+  z-index: var(--z, 10);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.55s, border-color 0.4s, background-color 0.4s;
+}
+.stair-tile .stair-img {
+  filter: grayscale(1) brightness(0.55) contrast(1.1);
+  transition: filter 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stair-tile .stair-txt { transition: color 0.5s; }
+.stair-tile:hover, .stair-tile:focus-visible {
+  transform: scale(1.42);
+  z-index: 40;
+  border-color: color-mix(in oklab, var(--brand-2) 60%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--brand) 40%, transparent), 0 30px 80px -20px color-mix(in oklab, var(--brand) 60%, transparent);
+}
+.stair-tile:hover .stair-img, .stair-tile:focus-visible .stair-img {
+  filter: none;
+  transform: scale(1.06);
+}
+@media (hover: none) {
+  .stair-tile .stair-img { filter: none; }
+}
+
+/* Colour-reveal for photo panels below the hero */
+.reveal-img { filter: grayscale(0.85) brightness(0.7); transition: filter 0.8s ease, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.group:hover .reveal-img, .group:focus-visible .reveal-img { filter: none; transform: scale(1.04); }
+@media (hover: none) { .reveal-img { filter: none; } }
+
+/* Cursor highlight on every section (components/Spotlight.tsx) */
+@property --spot-k {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+[data-spot-on] {
+  --spot: color-mix(in oklab, var(--brand) calc(var(--spot-strength) * var(--spot-k)), transparent);
+  transition: --spot-k 0.45s ease;
+}
+[data-spot-on="1"] { --spot-k: 1; }
+
+/* Markets list: 24h range bar, low on the left and high on the right */
+.mk-fill {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--c) 12%, transparent), var(--c));
+  opacity: 0.85;
+  transition: width 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.mk-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent) no-repeat;
+  background-size: 40% 100%;
+  animation: mk-flow 1.8s linear infinite;
+}
+@keyframes mk-flow {
+  from { background-position: -70% 0; }
+  to { background-position: 170% 0; }
+}
+.mk-knob { transition: left 0.9s cubic-bezier(0.2, 0.8, 0.2, 1); }
+
+/* Token ticker: flows right to left; hover or focus pauses it and lifts the token */
+.tk-track { animation: tk-flow 48s linear infinite; will-change: transform; }
+.tk:hover .tk-track, .tk:focus-within .tk-track { animation-play-state: paused; }
+@keyframes tk-flow { from { transform: translateX(0); } to { transform: translateX(-33.3333%); } }
+.tk-item { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.25s, box-shadow 0.35s; }
+.tk-item:hover, .tk-item:focus-visible {
+  transform: scale(1.1);
+  position: relative;
+  z-index: 1;
+  background: var(--card-2);
+  box-shadow: 0 0 0 1px var(--line-2), 0 8px 24px -10px color-mix(in oklab, var(--brand) 60%, transparent);
+}
+/* Prices flash when they move */
+.px-flash-up { animation: px-up 0.9s ease-out; }
+.px-flash-down { animation: px-down 0.9s ease-out; }
+@keyframes px-up { from { color: var(--mint); text-shadow: 0 0 12px color-mix(in oklab, var(--mint) 60%, transparent); } }
+@keyframes px-down { from { color: var(--rose); text-shadow: 0 0 12px color-mix(in oklab, var(--rose) 60%, transparent); } }
+
+/* Ecosystem constellation (home): hub, worlds, bridges */
+@property --nx-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.nx-orbit { transform-box: view-box; transform-origin: 300px 292px; animation: spin 90s linear infinite; }
+.nx-orbit-rev { animation-duration: 50s; animation-direction: reverse; }
+
+.nx-edge { transition: opacity 0.5s; }
+.nx-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s cubic-bezier(0.6, 0, 0.2, 1), stroke-width 0.4s; }
+.nx[data-seen="true"] .nx-draw { stroke-dashoffset: 0; }
+.nx-edge[data-on="false"] { opacity: 0.32; }
+.nx-flow { stroke-dasharray: 1.4 4.6; opacity: 0; transition: opacity 0.5s, stroke-width 0.4s; animation: nx-flow 1.6s linear infinite; filter: drop-shadow(0 0 5px var(--c)); }
+.nx-edge[data-on="true"] .nx-flow { opacity: 1; }
+@keyframes nx-flow { to { stroke-dashoffset: -12; } }
+.nx-particle { transition: opacity 0.5s; }
+.nx-particle[data-on="false"] { opacity: 0.35; }
+
+.nx-pill {
+  color: var(--muted);
+  border-color: var(--line-2);
+  background: color-mix(in oklab, var(--bg-2) 80%, transparent);
+  transition: color 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.4s;
+}
+.nx-pill[data-on="true"] {
+  color: var(--fg);
+  border-color: color-mix(in oklab, var(--c) 65%, transparent);
+  box-shadow: 0 0 24px -6px color-mix(in oklab, var(--c) 70%, transparent);
+}
+
+.nx-ring {
+  background: conic-gradient(from 0deg, var(--c), transparent 30%, transparent 55%, color-mix(in oklab, var(--c) 60%, transparent) 75%, var(--c));
+  animation: spin 7s linear infinite;
+  opacity: 0.55;
+  transition: opacity 0.5s;
+}
+.nx-node { transition: opacity 0.5s, filter 0.5s; }
+.nx-node[data-on="false"] { opacity: 0.4; filter: saturate(0.4); }
+.nx-node .nx-orb { transition: box-shadow 0.5s, transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.nx-node[data-on="true"] .nx-ring, .nx-node:focus-visible .nx-ring { opacity: 1; }
+.nx-node[data-hot="true"] .nx-orb, .nx-node:focus-visible .nx-orb {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--c) 50%, transparent), 0 0 50px -6px color-mix(in oklab, var(--c) 75%, transparent);
+}
+.nx-ping { animation: nx-ping 3.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+.nx-ping-2 { animation-delay: 1.8s; }
+@keyframes nx-ping {
+  from { transform: scale(0.9); opacity: 0.7; }
+  to { transform: scale(1.9); opacity: 0; }
+}
+
+.nx-card {
+  border: 1px solid var(--line);
+  background: var(--card);
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s, border-color 0.3s;
+}
+.nx-card[data-on="true"] {
+  border-color: transparent;
+  background:
+    linear-gradient(var(--card), var(--card)) padding-box,
+    conic-gradient(from var(--nx-a), var(--c1), transparent 22%, transparent 45%, var(--c2), transparent 72%, transparent 92%, var(--c1)) border-box;
+  animation: nx-border 4s linear infinite;
+  transform: translateX(6px);
+  box-shadow: 0 24px 60px -32px color-mix(in oklab, var(--c1) 80%, transparent);
+}
+@media (max-width: 1023px) { .nx-card[data-on="true"] { transform: none; } }
+@keyframes nx-border { to { --nx-a: 360deg; } }
+.nx-progress {
+  background: linear-gradient(90deg, var(--c1), var(--c2));
+  transform-origin: left;
+  animation: nx-progress linear both;
+}
+@keyframes nx-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.live-dot {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 0.9s linear infinite; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+/* Connect Wallet modal: a wide rectangle with a travelling hairline border,
+   corner brackets and one icon tile per wallet (components/WalletGate.tsx) */
+@property --wg-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.wg-veil {
+  background: color-mix(in oklab, var(--bg) 70%, transparent);
+  backdrop-filter: blur(8px) saturate(120%);
+  animation: wg-fade 0.3s ease-out both;
+}
+.wg-panel {
+  padding: 1px;
+  background:
+    conic-gradient(from var(--wg-a), transparent 0 62%, color-mix(in oklab, var(--brand-2) 90%, transparent) 76%, var(--brand) 86%, transparent 96%),
+    var(--line-2);
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.2);
+  animation: wg-open 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, wg-turn 7s linear infinite;
+}
+.wg-body {
+  background:
+    radial-gradient(420px 220px at 0% 0%, color-mix(in oklab, var(--brand) 18%, transparent), transparent 70%),
+    radial-gradient(520px 260px at 100% 100%, color-mix(in oklab, var(--brand-2) 8%, transparent), transparent 70%),
+    var(--card);
+}
+.wg-grid {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 10%, transparent 75%);
+}
+.wg-sweep {
+  background: linear-gradient(105deg, transparent 40%, color-mix(in oklab, var(--brand-2) 10%, transparent) 50%, transparent 60%) no-repeat;
+  background-size: 250% 100%;
+  animation: wg-sweep 1.4s 0.25s ease-out both;
+}
+.wg-corner { position: absolute; z-index: 2; width: 14px; height: 14px; border: 0 solid var(--brand-2); pointer-events: none; }
+.wg-tl { top: -5px; left: -5px; border-top-width: 2px; border-left-width: 2px; }
+.wg-tr { top: -5px; right: -5px; border-top-width: 2px; border-right-width: 2px; }
+.wg-bl { bottom: -5px; left: -5px; border-bottom-width: 2px; border-left-width: 2px; }
+.wg-br { bottom: -5px; right: -5px; border-bottom-width: 2px; border-right-width: 2px; }
+.wg-close { transition: transform 0.25s ease, color 0.2s, border-color 0.2s; }
+.wg-close:hover { transform: rotate(90deg); border-color: var(--brand-2); }
+.wg-close:focus-visible { outline: 2px solid var(--brand-2); outline-offset: 2px; }
+
+.wg-tile {
+  background: color-mix(in oklab, var(--card-2) 55%, transparent);
+  transition: border-color 0.25s, background-color 0.25s, opacity 0.25s, transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: wg-up 0.5s calc(0.18s + var(--i) * 0.06s) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  isolation: isolate;
+}
+/* light bar on the top edge, grows from the centre in the wallet's colour */
+.wg-tile::before {
+  content: ""; position: absolute; top: -1px; left: 50%; width: 0; height: 2px; translate: -50% 0;
+  background: var(--w); box-shadow: 0 0 12px var(--w); transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* glow from below in the wallet's colour */
+.wg-tile::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity 0.3s;
+  background: radial-gradient(120% 80% at 50% 110%, color-mix(in oklab, var(--w) 30%, transparent), transparent 70%);
+}
+.wg-icon img { transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.35s; }
+.wg-name { transition: color 0.25s; }
+.wg-list:hover .wg-tile:not(:hover):not([data-busy]) { opacity: 0.55; }
+.wg-tile:hover, .wg-tile:focus-visible, .wg-tile[data-busy] {
+  border-color: color-mix(in oklab, var(--w) 65%, var(--line-2));
+  background-color: color-mix(in oklab, var(--w) 7%, var(--card));
+}
+.wg-tile:hover::before, .wg-tile:focus-visible::before, .wg-tile[data-busy]::before { width: 100%; }
+.wg-tile:hover::after, .wg-tile:focus-visible::after, .wg-tile[data-busy]::after { opacity: 1; }
+.wg-tile:hover .wg-icon img, .wg-tile:focus-visible .wg-icon img {
+  transform: translateY(-4px) scale(1.08);
+  filter: drop-shadow(0 10px 18px color-mix(in oklab, var(--w) 45%, transparent));
+}
+.wg-tile:hover .wg-name, .wg-tile:focus-visible .wg-name, .wg-tile[data-busy] .wg-name { color: var(--fg); }
+.wg-tile:active { transform: scale(0.97); }
+.wg-tile:focus-visible { outline: none; }
+.wg-tile:disabled { opacity: 0.35; cursor: default; }
+/* connecting: a ring of the wallet's colour turns around the icon */
+.wg-ring { inset: -7px; border-radius: 18px; opacity: 0; }
+.wg-tile[data-busy] .wg-ring {
+  opacity: 1;
+  background: conic-gradient(from var(--wg-a), transparent 0 35%, var(--w));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  padding: 3px;
+  filter: drop-shadow(0 0 6px var(--w));
+  animation: wg-turn 0.9s linear infinite;
+}
+@keyframes wg-fade { from { opacity: 0; } }
+@keyframes wg-open {
+  from { opacity: 0; clip-path: inset(0 48% 0 48%); transform: translateY(10px); }
+  60% { opacity: 1; }
+  to { clip-path: inset(-160px); transform: none; }
+}
+@keyframes wg-up { from { opacity: 0; transform: translateY(14px); } }
+@keyframes wg-turn { to { --wg-a: 360deg; } }
+@keyframes wg-sweep { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee, .rise, .live-dot, .sheen, .tk-track, .mk-fill::after, .px-flash-up, .px-flash-down, .nx-orbit, .nx-flow, .nx-ring, .nx-ping, .nx-card[data-on="true"], .nx-progress, .wg-veil, .wg-panel, .wg-sweep, .wg-tile { animation: none; }
+  .stair-tile, .stair-tile .stair-img, .reveal-img, .nx-draw, .nx-card { transition: none; }
+  .tk { overflow-x: auto; }
+  .tk-copy + .tk-copy { display: none; }
+  .wg-tile, .wg-tile::before, .wg-icon img, .wg-close { transition: none; }
+}
